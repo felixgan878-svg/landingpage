@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDROFORCE | Tienda Oficial</title>
+    
+    <script src="https://www.paypal.com/sdk/js?client-id=TU_CLIENT_ID_AQUI&currency=USD"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00e5ff;
+            --dark: #070a13;
+            --white: #ffffff;
+            --success: #25D366;
+            --paypal-gold: #ffc439;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; scroll-behavior: smooth; }
+
+        body { background-color: var(--dark); color: var(--white); }
+
+        /* --- UI COMPONENTS --- */
+        .container { padding: 80px 8%; }
+        
+        .section-title { font-size: 3rem; font-weight: 900; text-align: center; margin-bottom: 50px; text-transform: uppercase; }
+
+        /* --- HERO --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            background: radial-gradient(circle at 70% 30%, #112240 0%, var(--dark) 70%);
+        }
+
+        .hero-text h1 { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; margin-bottom: 20px; }
+        .hero-text span { color: var(--primary); }
+
+        .hero-img img {
+            max-width: 400px;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px var(--primary));
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* --- CHECKOUT AREA --- */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            color: var(--dark);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .product-preview {
+            background: #f8fafc;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .product-preview img { width: 100%; max-width: 300px; margin-bottom: 20px; }
+
+        .payment-options { padding: 60px; }
+
+        .price-tag { font-size: 2.5rem; font-weight: 900; margin-bottom: 30px; color: var(--dark); }
+        .price-tag span { font-size: 1rem; color: #64748b; }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: var(--success);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .divider {
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            color: #94a3b8;
+        }
+        .divider::before { content: ""; position: absolute; left: 0; top: 50%; width: 45%; height: 1px; background: #e2e8f0; }
+        .divider::after { content: ""; position: absolute; right: 0; top: 50%; width: 45%; height: 1px; background: #e2e8f0; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 100px; }
+            .checkout-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-text">
+            <h1>LA BEBIDA DEL <br><span>FUTURO.</span></h1>
+            <p>Hidratación instantánea para mentes y cuerpos activos.</p>
+        </div>
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1551613204-2fd9fb48edfe?q=80&w=1000&auto=format&fit=crop" alt="Hydroforce">
+        </div>
+    </header>
+
+    <section id="tienda" class="container">
+        <h2 class="section-title">Finaliza tu Compra</h2>
+        
+        <div class="checkout-grid">
+            <div class="product-preview">
+                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=1000&auto=format&fit=crop" alt="Pack Hydro" style="border-radius: 15px;">
+                <h3>Pack HydroForce (12 Unidades)</h3>
+                <p>Elige tu sabor: Blue Ice / Wild Berry</p>
+            </div>
+
+            <div class="payment-options">
+                <div class="price-tag">$24.99 <span>USD</span></div>
+                
+                <div id="paypal-button-container"></div>
+
+                <div class="divider">O TAMBIÉN</div>
+
+                <a href="https://api.whatsapp.com/send?phone=593962550827&text=Hola! Quiero comprar el pack de HydroForce. ¿Cómo podemos coordinar?" 
+                   target="_blank" 
+                   class="btn-whatsapp">
+                    PAGAR POR TRANSFERENCIA / WHATSAPP
+                </a>
+                <p style="font-size: 0.8rem; margin-top: 15px; color: #64748b; text-align: center;">
+                    Envíos seguros a todo el país.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; opacity: 0.5; font-size: 0.8rem;">
+        &copy; 2026 HYDROFORCE | Loja, Ecuador.
+    </footer>
+
+    <script>
+        paypal.Buttons({
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: '24.99' // Precio del pack
+                        },
+                        description: "Pack HydroForce 12 Unid."
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    alert('¡Pago exitoso, ' + details.payer.name.given_name + '! Nos pondremos en contacto contigo.');
+                    window.location.href = "https://api.whatsapp.com/send?phone=593962550827&text=He realizado un pago por PayPal con éxito. Mi nombre es " + details.payer.name.given_name;
+                });
+            }
+        }).render('#paypal-button-container');
+    </script>
+
+</body>
+</html>
